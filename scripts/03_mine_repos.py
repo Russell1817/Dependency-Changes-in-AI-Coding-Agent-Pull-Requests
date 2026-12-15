@@ -1,4 +1,4 @@
-"""Step 03: per repository, find agent and human PRs in git history and compute erosion metrics.
+"""Step 03: per repository, find agent and human PRs in git history and compute the dependency outcomes.
 
 One clone per repository (shallow, partial, bare), removed after processing. Results are cached
 per repository in data/interim/mined/, so the script can be stopped and resumed.

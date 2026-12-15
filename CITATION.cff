@@ -1,10 +1,37 @@
 cff-version: 1.2.0
-message: "If you use this software or data, please cite it as below."
-title: "Signs of architecture erosion in pull requests of AI coding agents: an empirical study on the AIDev dataset (measurement pipeline)"
+message: "If you use this software or its data, please cite the paper below."
+title: "Dependency Changes in AI Coding Agent Pull Requests: Evidence from Python Repositories in AIDev (measurement tool)"
+type: software
 authors:
-  - family-names: "Võ"
-    given-names: "Hoàng Anh"
+  - family-names: "Thai"
+    given-names: "Thi Thanh Thao"
+    orcid: "https://orcid.org/0000-0003-4180-7022"
+    affiliation: "Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)"
+  - family-names: "Vo"
+    given-names: "Hoang Anh"
     affiliation: "Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)"
 repository-code: "https://github.com/Russell1817/XOI-MON-KIEN-TRUC-DO-AI-AGENT"
 license: MIT
-date-released: "2026-10-22"
+keywords:
+  - AI coding agents
+  - architecture erosion
+  - dependency graphs
+  - pull requests
+  - mining software repositories
+preferred-citation:
+  type: conference-paper
+  title: "Dependency Changes in AI Coding Agent Pull Requests: Evidence from Python Repositories in AIDev"
+  authors:
+    - family-names: "Thai"
+      given-names: "Thi Thanh Thao"
+      orcid: "https://orcid.org/0000-0003-4180-7022"
+    - family-names: "Vo"
+      given-names: "Hoang Anh"
+  collection-title: "Proceedings of TAIMMA 2027"
+  collection-type: proceedings
+  publisher:
+    name: "Springer"
+  year: 2027
+  # Add after publication:
+  # doi: "10.1007/..."
+  # url: "https://link.springer.com/..."

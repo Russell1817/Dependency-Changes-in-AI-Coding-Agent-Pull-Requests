@@ -90,6 +90,9 @@ def main() -> int:
     rows = ["| Bước lọc | Số PR agent | Số kho |", "|---|---|---|"]
     rows += [f"| {lab} | {n(r['agent_prs'])} | {n(r['repos'])} |" for lab, (_, r) in zip(funnel_labels, funnel.iterrows())]
     v["TABLE_FUNNEL"] = "\n".join(rows)
+    # Each step on its own, for the shortened versions that give the funnel in a sentence.
+    for k, (_, r) in enumerate(funnel.iterrows()):
+        v[f"FUNNEL{k}_PR"], v[f"FUNNEL{k}_REPO"] = n(r["agent_prs"]), n(r["repos"])
     final = pd.read_csv(path("interim") / "agent_prs.csv")
     v["LICENSE_EXCLUDED_REPOS"] = n(funnel["repos"].iloc[1] - funnel["repos"].iloc[2])
     v["FUNNEL_BY_AGENT"] = "; ".join(f"{AGENT_VI.get(a, a)} {n(c)}" for a, c in final["agent"].value_counts().items())
@@ -428,7 +431,7 @@ def main() -> int:
         ("| Bước lọc | Số PR agent | Số kho |", "| Filtering step | Agent PRs | Repositories |"),
         ("AIDev-pop ban đầu", "AIDev-pop (initial)"),
         ("Ngôn ngữ chính Python, không phải bản sao (fork) của kho khác", "Primary language Python, not a fork"),
-        ("Giấy phép mã nguồn mở cho phép dùng lại", "Open-source license allowing reuse"),
+        ("Giấy phép mã nguồn mở cho phép dùng lại", "Open-source licence allowing reuse"),
         ("PR đã merge", "Merged PRs"),
         ("PR sửa ít nhất một file Python mã nguồn", "PRs changing at least one Python source file"),
         ("Kho có ít nhất 3 PR như trên", "Repositories with at least 3 such PRs"),
@@ -444,7 +447,7 @@ def main() -> int:
          "| Variable | Adds ≥ 1 edge: OR [95% CI] | *p* | Brings a new package into a cycle: OR [95% CI] | *p* |"),
         ("PR của agent", "Agent PR"), ("log(1 + số dòng thay đổi)", "log(1 + changed lines)"),
         ("log(1 + số file thay đổi)", "log(1 + changed files)"), ("Kiểu merge commit", "Merge-commit style"),
-        ("Thời điểm merge (năm)", "Merge time (years)"), ("log(1 + số module trước PR)", "log(1 + modules before the PR)"),
+        ("Thời điểm merge (năm)", "Merge date (years)"), ("log(1 + số module trước PR)", "log(1 + modules before the PR)"),
         ("| Nhóm quy mô (số dòng) | Chỉ số | Agent | Người | OR | *p* (Holm) |",
          "| Size group (changed lines) | Metric | Agent | Human | OR | *p* (Holm) |"),
         ("% PR thêm cạnh", "% PRs adding edges"),
@@ -458,6 +461,27 @@ def main() -> int:
         for vi_label, en_label in labels_en:
             t_en = t_en.replace(vi_label, en_label)
         v[f"{key}_EN"] = t_en
+
+    # Shorter tables for the shortened papers: only the rows and columns the text relies on.
+    def cells(table: str) -> list[list[str]]:
+        return [[c.strip() for c in ln.strip()[1:-1].split("|")] for ln in table.splitlines()]
+
+    def to_md(rows: list[list[str]]) -> str:
+        return "\n".join(["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])] + ["| " + " | ".join(r) + " |" for r in rows[1:]])
+
+    for suffix, head in (
+        ("", ["Nhóm quy mô (số dòng)", "Thêm cạnh: Agent", "Thêm cạnh: Người", "*p* (Holm)", "*C*~new~: Agent", "*C*~new~: Người", "*p* (Holm)"]),
+        ("_EN", ["Size group (changed lines)", "Adds edges: Agent", "Adds edges: Human", "*p* (Holm)", "*C*~new~: Agent", "*C*~new~: Human", "*p* (Holm)"]),
+    ):
+        rows = cells(v[f"TABLE_REG{suffix}"])  # without the merge-style control
+        v[f"TABLE_REG_RG{suffix}"] = to_md([rows[0]] + rows[2:5] + rows[6:])
+        rows = cells(v[f"TABLE_RQ3{suffix}"])  # without the repository count and mean new edges
+        v[f"TABLE_RQ3_RG{suffix}"] = to_md([[r[i] for i in (0, 1, 3, 4, 6)] for r in [rows[0]] + rows[2:]])
+        rows = cells(v[f"TABLE_STRATA{suffix}"])[2:]  # one row per size group, without n and OR
+        share = lambda c: _re.sub(r" \(n = .*\)", "", c)  # noqa: E731
+        v[f"TABLE_STRATA_RG{suffix}"] = to_md([head] + [
+            [e[0], share(e[2]), share(e[3]), e[5], c[2], c[3], c[5]] for e, c in zip(rows[0::2], rows[1::2])
+        ])
     out = t / "numbers.json"
     out.write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(v)} values -> {out}")

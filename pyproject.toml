@@ -1,7 +1,7 @@
 [project]
 name = "aierosion"
 version = "0.1.0"
-description = "Signs of architecture erosion in pull requests of AI coding agents: measurement pipeline on the AIDev dataset"
+description = "Measurement tool for the paper: Dependency Changes in AI Coding Agent Pull Requests: Evidence from Python Repositories in AIDev"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
