@@ -178,16 +178,16 @@ File này không chứa tên và email của người viết commit.
 
 | Trong bài | Nội dung | Nguồn |
 |---|---|---|
-| Hình 1 | Quy trình đo | `results/figures/src/fig1_pipeline_en.drawio` |
-| Hình 2 | Trạng thái trước và sau của một PR đã hợp nhất | `results/figures/src/fig_pr_identification_en.drawio` |
-| Hình 3 | Ví dụ về cạnh mới, chu trình mới và vi phạm phân tầng | `results/figures/src/fig2_metric_example_en.drawio` |
-| Hình 4 | Tần suất thay đổi phụ thuộc theo nhóm | `07_figures.py` → `fig3_rates_by_group_en` |
-| Hình 5 | Phân phối tích lũy của số cạnh mới | `07_figures.py` → `fig6_edges_ecdf_en` |
-| Hình 6 | Số cạnh mới trung bình mỗi PR theo kho | `07_figures.py` → `fig7_repo_scatter_en` |
-| Hình 7 | Thêm phụ thuộc và package mới đi vào chu trình theo agent | `07_figures.py` → `fig5_per_agent_en` |
+| Hình 1 | Quy trình đo | `results/figures/src/fig1_pipeline.drawio` |
+| Hình 2 | Trạng thái trước và sau của một PR đã hợp nhất | `results/figures/src/fig_pr_identification.drawio` |
+| Hình 3 | Ví dụ về cạnh mới, chu trình mới và vi phạm phân tầng | `results/figures/src/fig2_metric_example.drawio` |
+| Hình 4 | Tần suất thay đổi phụ thuộc theo nhóm | `07_figures.py` → `fig3_rates_by_group` |
+| Hình 5 | Phân phối tích lũy của số cạnh mới | `07_figures.py` → `fig6_edges_ecdf` |
+| Hình 6 | Số cạnh mới trung bình mỗi PR theo kho | `07_figures.py` → `fig7_repo_scatter` |
+| Hình 7 | Thêm phụ thuộc và package mới đi vào chu trình theo agent | `07_figures.py` → `fig5_per_agent` |
 | Bảng 1–6 | Lọc mẫu, mẫu phân tích, so sánh RQ1, ước lượng GEE, nhóm kích thước, các agent | `02_filter_agent_prs.py`, `06_statistics.py`, `08_numbers.py` |
 
-Bản nhãn tiếng Việt của mỗi hình có cùng tên nhưng không có đuôi `_en`. `07_figures.py` còn vẽ `fig4_size_strata`,
+Các file trên là bản nhãn tiếng Việt; bản tiếng Anh dùng trong bài có cùng tên, thêm đuôi `_en`. `07_figures.py` còn vẽ `fig4_size_strata`,
 một hình bổ sung không có trong bài (Bảng 5 trình bày cùng phép so sánh). Sơ đồ draw.io được xuất bằng
 `uv run python tools/export_drawio.py` (cần draw.io bản desktop). Thanh sai số trong các hình dữ liệu là KTC Wilson
 95%.
