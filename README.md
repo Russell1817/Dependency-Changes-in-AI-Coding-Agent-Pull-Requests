@@ -1,5 +1,7 @@
 # Dependency Changes in AI Coding Agent Pull Requests: Evidence from Python Repositories in AIDev
 
+**English** | [Tiếng Việt](README.vi.md)
+
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](DATA_LICENSE.md)
